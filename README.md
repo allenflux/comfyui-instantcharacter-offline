@@ -1,25 +1,20 @@
-# InstantCharacter
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="InstantCharacter · 让同一参考角色出现在不同场景中"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
 
 用角色参考图和文字描述生成新的场景。调整 subject_scale 可以改变参考角色对画面的影响，方便在不同构图中复用同一角色。
 
-[节点索引](#catalog)　·　[打包说明](PACKAGING.md)　·　[许可协议](LICENSE)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["加载本地角色模型"] --> B["接入角色参考图"] --> C["描述新场景并调整角色权重"] --> D["生成角色场景图"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![加载本地角色模型 → 接入角色参考图 → 描述新场景并调整角色权重 → 生成角色场景图](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.0.6**　·　**3** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install comfyui-instantcharacter-offline@1.0.6 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install comfyui-instantcharacter-offline@1.0.6 --mode local --no-deps
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -45,17 +40,7 @@ comfy node install comfyui-instantcharacter-offline@1.0.6 --mode local --no-deps
 
 工作流标识 `InstantCharacterGenerate`　·　菜单 `InstantCharacter`
 
-```mermaid
-flowchart LR
-    N["InstantCharacter Generate"]
-    A["guidance_scale · FLOAT<br/>height · INT<br/>num_inference_steps · INT<br/>pipe · INSTANTCHAR_PIPE<br/>另有 4 项"] -->|必填| N
-    B["subject_image · IMAGE"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![InstantCharacter Generate · 接线图](docs-cn/art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -76,15 +61,7 @@ flowchart LR
 
 工作流标识 `InstantCharacterLoadModel`　·　菜单 `InstantCharacter`
 
-```mermaid
-flowchart LR
-    N["InstantCharacter Load Model"]
-    A["cpu_offload · BOOLEAN<br/>hf_token · STRING<br/>ip_adapter_name · COMBO"] -->|必填| N
-    N -->|输出| Z["INSTANTCHAR_PIPE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![InstantCharacter Load Model · 接线图](docs-cn/art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -99,15 +76,7 @@ flowchart LR
 
 工作流标识 `InstantCharacterLoadModelFromLocal`　·　菜单 `InstantCharacter`
 
-```mermaid
-flowchart LR
-    N["InstantCharacter Load Model From Local Checkpoints"]
-    A["base_model_path · STRING<br/>cpu_offload · BOOLEAN<br/>image_encoder_2_path · STRING<br/>image_encoder_path · STRING<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["INSTANTCHAR_PIPE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![InstantCharacter Load Model From Local Checkpoints · 接线图](docs-cn/art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -117,6 +86,10 @@ flowchart LR
 | 必填 | `image_encoder_path` | `STRING` | 文本 |
 | 必填 | `ip_adapter_path` | `STRING` | 文本 |
 | 输出 1 | `INSTANTCHAR_PIPE` | `INSTANTCHAR_PIPE` | — |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 
